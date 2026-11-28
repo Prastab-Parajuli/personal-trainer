@@ -5,10 +5,12 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Snackbar from "@mui/material/Snackbar";
+import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import EventIcon from "@mui/icons-material/Event";
+import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import type { CustomerData, CustomerFormValues, TrainingFormValues } from "../types";
 import {
@@ -19,6 +21,7 @@ import {
   getCustomers,
   updateCustomer,
 } from "../api";
+import { exportCustomersToCsv } from "../utils/exportCsv";
 import ConfirmDialog from "./ConfirmDialog";
 import CustomerDialog from "./CustomerDialog";
 import PageHeader from "./PageHeader";
@@ -28,8 +31,8 @@ import TrainingDialog from "./TrainingDialog";
 const getFullName = (customer: CustomerData) =>
   `${customer.firstname} ${customer.lastname}`;
 
-// Customer page: list with search and sorting, plus add, edit, delete
-// and "add training" actions
+// Customer page: list with search and sorting, plus add, edit, delete,
+// "add training" and CSV export
 export default function CustomerList() {
   const [customers, setCustomers] = useState<CustomerData[]>([]);
   const [search, setSearch] = useState("");
@@ -112,7 +115,8 @@ export default function CustomerList() {
     { field: "email", headerName: "Email", flex: 1.5 },
     { field: "phone", headerName: "Phone", flex: 1 },
     {
-      // Button column: not sortable or filterable, no column menu
+      // Button column: not sortable or filterable, no column menu.
+      // It is not part of the CSV export.
       field: "actions",
       headerName: "Actions",
       width: 150,
@@ -158,13 +162,24 @@ export default function CustomerList() {
         title="Customers"
         subtitle={`${customers.length} customers in the database`}
         action={
-          <Button
-            variant="contained"
-            startIcon={<PersonAddIcon />}
-            onClick={() => setCustomerDialog({ customer: null })}
-          >
-            Add customer
-          </Button>
+          <Stack direction="row" spacing={1}>
+            {/* Exports all customers, not only the ones matching the search */}
+            <Button
+              variant="outlined"
+              startIcon={<FileDownloadIcon />}
+              onClick={() => exportCustomersToCsv(customers)}
+              disabled={customers.length === 0}
+            >
+              Export CSV
+            </Button>
+            <Button
+              variant="contained"
+              startIcon={<PersonAddIcon />}
+              onClick={() => setCustomerDialog({ customer: null })}
+            >
+              Add customer
+            </Button>
+          </Stack>
         }
       />
       <Paper elevation={0} sx={{ p: 2, border: "1px solid #e2e8f0" }}>
