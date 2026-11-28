@@ -10,6 +10,7 @@ import Sidebar from "./components/Sidebar";
 import CustomerList from "./components/CustomerList";
 import TrainingList from "./components/TrainingList";
 import TrainingCalendar from "./components/TrainingCalendar";
+import Statistics from "./components/Statistics";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
                 <Route path="/customers" element={<CustomerList />} />
                 <Route path="/trainings" element={<TrainingList />} />
                 <Route path="/calendar" element={<TrainingCalendar />} />
+                <Route path="/statistics" element={<Statistics />} />
               </Routes>
             </Box>
           </Box>
