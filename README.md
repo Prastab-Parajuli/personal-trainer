@@ -24,10 +24,13 @@ Deployed app: https://personal-trainer-lac-five.vercel.app
 - Calendar page with month, week, day and agenda views
 - Deployed to Vercel
 
+### Part 4
+- Statistics page with a bar chart of the total minutes per activity
+
 ## Libraries
 
 React, TypeScript, Vite, React Router, MUI, MUI X DataGrid, MUI X Date Pickers,
-React Big Calendar, Day.js
+React Big Calendar, Recharts, Lodash, Day.js
 
 ## Run locally
 
@@ -37,3 +40,4 @@ React Big Calendar, Day.js
 Create a `.env` file in the project root:
 
     VITE_API_URL=https://customer-rest-service-frontend-personaltrainer.2.rahtiapp.fi
+
