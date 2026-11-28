@@ -1,5 +1,4 @@
-export type CustomerData = {
-  id?: number;
+export type CustomerFormValues = {
   firstname: string;
   lastname: string;
   streetaddress: string;
@@ -7,6 +6,10 @@ export type CustomerData = {
   city: string;
   email: string;
   phone: string;
+};
+
+export type CustomerData = CustomerFormValues & {
+  id?: number;
   _links?: {
     self: { href: string };
     customer: { href: string };
@@ -14,10 +17,13 @@ export type CustomerData = {
   };
 };
 
-export type TrainingData = {
-  id: number;
+export type TrainingFormValues = {
   date: string;
-  duration: number;
   activity: string;
+  duration: number;
+};
+
+export type TrainingData = TrainingFormValues & {
+  id: number;
   customer: CustomerData | null;
 };
