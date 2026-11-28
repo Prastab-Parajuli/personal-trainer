@@ -45,6 +45,11 @@ function toCalendarEvent(training: TrainingData): CalendarEvent {
 export default function TrainingCalendar() {
   const [trainings, setTrainings] = useState<TrainingData[]>([]);
 
+  // The shown date and view are kept in state, so the Today, Back and Next
+  // buttons and the Month, Week, Day and Agenda buttons always work
+  const [date, setDate] = useState(new Date());
+  const [view, setView] = useState<View>("week");
+
   useEffect(() => {
     getTrainings()
       .then(data => setTrainings(data))
@@ -69,7 +74,10 @@ export default function TrainingCalendar() {
             startAccessor="start"
             endAccessor="end"
             views={calendarViews}
-            defaultView="week"
+            view={view}
+            onView={setView}
+            date={date}
+            onNavigate={setDate}
             eventPropGetter={eventStyle}
           />
         </div>
