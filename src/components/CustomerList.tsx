@@ -28,16 +28,20 @@ import TrainingDialog from "./TrainingDialog";
 const getFullName = (customer: CustomerData) =>
   `${customer.firstname} ${customer.lastname}`;
 
+// Customer page: list with search and sorting, plus add, edit, delete
+// and "add training" actions
 export default function CustomerList() {
   const [customers, setCustomers] = useState<CustomerData[]>([]);
   const [search, setSearch] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(""); // text shown in the snackbar
 
-  // customer is null when a new customer is being added
+  // Which dialog is open and for which customer.
+  // customerDialog.customer is null when a new customer is being added.
   const [customerDialog, setCustomerDialog] = useState<{ customer: CustomerData | null } | null>(null);
   const [trainingTarget, setTrainingTarget] = useState<CustomerData | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CustomerData | null>(null);
 
+  // Fetch the customers from the API; also used to refresh the list after changes
   const loadCustomers = useCallback(() => {
     getCustomers()
       .then(data => setCustomers(data._embedded.customers))
@@ -48,6 +52,7 @@ export default function CustomerList() {
     loadCustomers();
   }, [loadCustomers]);
 
+  // Handles both add and edit, depending on whether a customer is being edited
   const handleSaveCustomer = async (values: CustomerFormValues) => {
     const editedCustomer = customerDialog?.customer;
     try {
@@ -61,11 +66,13 @@ export default function CustomerList() {
       setCustomerDialog(null);
       loadCustomers();
     } catch (err) {
+      // The dialog stays open so the user does not lose what they typed
       console.error(err);
       setMessage("Saving the customer failed");
     }
   };
 
+  // Runs after the user confirms the deletion in the Yes/No dialog
   const handleDeleteCustomer = async () => {
     if (!deleteTarget) {
       return;
@@ -95,6 +102,7 @@ export default function CustomerList() {
     }
   };
 
+  // Defined inside the component because the action buttons use its state setters
   const columns: GridColDef<CustomerData>[] = [
     { field: "firstname", headerName: "First name", flex: 1 },
     { field: "lastname", headerName: "Last name", flex: 1 },
@@ -104,6 +112,7 @@ export default function CustomerList() {
     { field: "email", headerName: "Email", flex: 1.5 },
     { field: "phone", headerName: "Phone", flex: 1 },
     {
+      // Button column: not sortable or filterable, no column menu
       field: "actions",
       headerName: "Actions",
       width: 150,
@@ -164,7 +173,9 @@ export default function CustomerList() {
           <DataGrid
             rows={customers}
             columns={columns}
+            // The self link is unique for every customer, so it works as a row id
             getRowId={row => row._links!.self.href}
+            // Quick filter: every word in the search box must match some column
             filterModel={{
               items: [],
               quickFilterValues: search.split(" ").filter(Boolean),
@@ -182,6 +193,7 @@ export default function CustomerList() {
         </div>
       </Paper>
 
+      {/* Dialogs are rendered only while open so their forms start fresh */}
       {customerDialog && (
         <CustomerDialog
           customer={customerDialog.customer}

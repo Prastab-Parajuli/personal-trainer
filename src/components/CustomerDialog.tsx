@@ -8,11 +8,13 @@ import TextField from "@mui/material/TextField";
 import type { CustomerData, CustomerFormValues } from "../types";
 
 type CustomerDialogProps = {
-  customer: CustomerData | null;
+  customer: CustomerData | null; // null = add a new customer, otherwise edit
   onSave: (values: CustomerFormValues) => void;
   onClose: () => void;
 };
 
+// The form fields are defined as data, so the inputs are generated with
+// map() instead of repeating the same TextField seven times
 const fields: { name: keyof CustomerFormValues; label: string; type?: string }[] = [
   { name: "firstname", label: "First name" },
   { name: "lastname", label: "Last name" },
@@ -33,6 +35,7 @@ const emptyCustomer: CustomerFormValues = {
   phone: "",
 };
 
+// Copy only the editable fields (leaves out id and _links)
 function toFormValues(customer: CustomerData | null): CustomerFormValues {
   if (!customer) {
     return emptyCustomer;
@@ -48,10 +51,13 @@ function toFormValues(customer: CustomerData | null): CustomerFormValues {
   };
 }
 
+// One dialog for both adding and editing a customer.
+// The parent renders it only while it is open, so the form state
+// starts fresh (empty or filled with the customer) every time.
 export default function CustomerDialog({ customer, onSave, onClose }: CustomerDialogProps) {
   const [values, setValues] = useState<CustomerFormValues>(toFormValues(customer));
 
-  // All fields are required by the API
+  // All fields are required by the API, so Save is disabled until all are filled
   const isValid = fields.every(field => values[field.name].trim() !== "");
 
   return (

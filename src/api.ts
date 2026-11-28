@@ -4,9 +4,12 @@ import type {
   TrainingFormValues,
 } from "./types";
 
+// Base URL comes from the .env file so it is easy to change
 const API_URL = import.meta.env.VITE_API_URL;
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
+// Wrapper around fetch that throws an error for failed responses (4xx, 5xx),
+// so every caller can handle failures with try/catch
 async function request(url: string, options?: RequestInit) {
   const response = await fetch(url, options);
   if (!response.ok) {
@@ -15,7 +18,8 @@ async function request(url: string, options?: RequestInit) {
   return response;
 }
 
-// The customer id is the last part of the self link
+// The customer id is the last part of the self link,
+// e.g. ".../api/customers/1002" -> "1002"
 export function getCustomerId(customer: CustomerData) {
   return customer._links!.self.href.split("/").pop()!;
 }
@@ -47,12 +51,15 @@ export function updateCustomer(customerId: string, customer: CustomerFormValues)
   });
 }
 
+// Note: the API also deletes all trainings of the deleted customer.
+// A successful delete returns 204 (no body), so we do not parse JSON.
 export function deleteCustomer(customerId: string) {
   return request(`${API_URL}/api/customers/${customerId}`, {
     method: "DELETE",
   });
 }
 
+// The API links a training to a customer with a link to the customer
 export function addTraining(customer: CustomerData, training: TrainingFormValues) {
   return request(`${API_URL}/api/trainings`, {
     method: "POST",

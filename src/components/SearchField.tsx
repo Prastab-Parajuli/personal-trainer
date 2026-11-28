@@ -3,11 +3,12 @@ import InputAdornment from "@mui/material/InputAdornment";
 import SearchIcon from "@mui/icons-material/Search";
 
 type SearchFieldProps = {
-  label: string;
+  label: string; // shown as the placeholder text
   value: string;
   onChange: (value: string) => void;
 };
 
+// Controlled search box shared by the customer and training lists
 export default function SearchField({ label, value, onChange }: SearchFieldProps) {
   return (
     <TextField

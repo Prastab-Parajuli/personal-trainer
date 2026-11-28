@@ -5,9 +5,10 @@ import Typography from "@mui/material/Typography";
 type PageHeaderProps = {
   title: string;
   subtitle: string;
-  action?: ReactNode;
+  action?: ReactNode; // optional element on the right, e.g. an "Add" button
 };
 
+// Title area shown at the top of every page
 export default function PageHeader({ title, subtitle, action }: PageHeaderProps) {
   return (
     <Box

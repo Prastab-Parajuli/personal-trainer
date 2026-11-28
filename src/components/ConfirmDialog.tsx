@@ -9,10 +9,11 @@ type ConfirmDialogProps = {
   open: boolean;
   title: string;
   message: string;
-  onConfirm: () => void;
-  onCancel: () => void;
+  onConfirm: () => void; // user pressed "Yes"
+  onCancel: () => void; // user pressed "No" or clicked outside the dialog
 };
 
+// Reusable yes/no confirmation dialog, used before deleting anything
 export default function ConfirmDialog({
   open,
   title,

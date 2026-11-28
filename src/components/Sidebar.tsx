@@ -11,12 +11,15 @@ import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
 
 export const DRAWER_WIDTH = 240;
 
+// Navigation links; add a new page here to show it in the sidebar
 const navItems = [
   { label: "Customers", path: "/customers", icon: <PeopleIcon /> },
   { label: "Trainings", path: "/trainings", icon: <FitnessCenterIcon /> },
 ];
 
+// Permanent dark sidebar with the app logo and navigation links
 export default function Sidebar() {
+  // The current path is used to highlight the active page
   const { pathname } = useLocation();
 
   return (

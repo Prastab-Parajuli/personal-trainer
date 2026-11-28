@@ -13,14 +13,17 @@ import ConfirmDialog from "./ConfirmDialog";
 import PageHeader from "./PageHeader";
 import SearchField from "./SearchField";
 
+// Format an ISO date as dd.mm.yyyy hh:mm
 const formatDate = (isoDate: string) => dayjs(isoDate).format("DD.MM.YYYY HH:mm");
 
+// Training page: list with search and sorting, plus delete
 export default function TrainingList() {
   const [trainings, setTrainings] = useState<TrainingData[]>([]);
   const [search, setSearch] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(""); // text shown in the snackbar
   const [deleteTarget, setDeleteTarget] = useState<TrainingData | null>(null);
 
+  // Fetch the trainings from the API; also used to refresh the list after a delete
   const loadTrainings = useCallback(() => {
     getTrainings()
       .then(data => setTrainings(data))
@@ -31,6 +34,7 @@ export default function TrainingList() {
     loadTrainings();
   }, [loadTrainings]);
 
+  // Runs after the user confirms the deletion in the Yes/No dialog
   const handleDeleteTraining = async () => {
     if (!deleteTarget) {
       return;
@@ -46,6 +50,7 @@ export default function TrainingList() {
     setDeleteTarget(null);
   };
 
+  // Defined inside the component because the delete button uses its state setter
   const columns: GridColDef<TrainingData>[] = [
     {
       field: "date",
@@ -57,6 +62,7 @@ export default function TrainingList() {
     { field: "duration", headerName: "Duration (min)", type: "number", flex: 1 },
     { field: "activity", headerName: "Activity", flex: 1 },
     {
+      // Show the customer's name instead of the whole customer object
       field: "customer",
       headerName: "Customer",
       flex: 1,
@@ -64,6 +70,7 @@ export default function TrainingList() {
         row.customer ? `${row.customer.firstname} ${row.customer.lastname}` : "",
     },
     {
+      // Button column: not sortable or filterable, no column menu
       field: "actions",
       headerName: "Actions",
       width: 100,
@@ -96,6 +103,7 @@ export default function TrainingList() {
           <DataGrid
             rows={trainings}
             columns={columns}
+            // Quick filter: every word in the search box must match some column
             filterModel={{
               items: [],
               quickFilterValues: search.split(" ").filter(Boolean),

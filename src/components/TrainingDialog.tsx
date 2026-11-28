@@ -11,14 +11,18 @@ import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import type { TrainingFormValues } from "../types";
 
 type TrainingDialogProps = {
-  customerName: string;
+  customerName: string; // shown in the dialog title
   onSave: (values: TrainingFormValues) => void;
   onClose: () => void;
 };
 
+// Dialog for adding a training to a customer.
+// The parent renders it only while it is open, so the form starts fresh.
 export default function TrainingDialog({ customerName, onSave, onClose }: TrainingDialogProps) {
+  // The picker works with Day.js objects; default to the current time
   const [date, setDate] = useState<Dayjs | null>(dayjs());
   const [activity, setActivity] = useState("");
+  // Kept as a string while typing; converted to a number on save
   const [duration, setDuration] = useState("");
 
   const isValid =
@@ -29,6 +33,7 @@ export default function TrainingDialog({ customerName, onSave, onClose }: Traini
       return;
     }
     onSave({
+      // The API requires an ISO-8601 date string
       date: date.toISOString(),
       activity: activity.trim(),
       duration: Number(duration),
@@ -43,7 +48,7 @@ export default function TrainingDialog({ customerName, onSave, onClose }: Traini
           label="Date and time"
           value={date}
           onChange={setDate}
-          ampm={false}
+          ampm={false} // 24-hour clock
           format="DD.MM.YYYY HH:mm"
           slotProps={{ textField: { fullWidth: true, margin: "dense" } }}
         />
