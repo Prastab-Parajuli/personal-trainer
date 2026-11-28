@@ -1,4 +1,6 @@
 import TextField from "@mui/material/TextField";
+import InputAdornment from "@mui/material/InputAdornment";
+import SearchIcon from "@mui/icons-material/Search";
 
 type SearchFieldProps = {
   label: string;
@@ -10,10 +12,19 @@ export default function SearchField({ label, value, onChange }: SearchFieldProps
   return (
     <TextField
       size="small"
-      label={label}
+      placeholder={label}
       value={value}
       onChange={e => onChange(e.target.value)}
-      sx={{ minWidth: 280, mb: 2 }}
+      sx={{ minWidth: 320, mb: 2 }}
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          ),
+        },
+      }}
     />
   );
 }

@@ -1,38 +1,29 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import AppBar from "@mui/material/AppBar";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import Container from "@mui/material/Container";
+import Box from "@mui/material/Box";
+import theme from "./theme";
+import Sidebar from "./components/Sidebar";
 import CustomerList from "./components/CustomerList";
 import TrainingList from "./components/TrainingList";
 
 function App() {
   return (
-    <BrowserRouter>
+    <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Container maxWidth="lg">
-        <AppBar position="static" sx={{ mb: 2 }}>
-          <Toolbar>
-            <Typography variant="h6" sx={{ flexGrow: 1 }}>
-              Personal Trainer
-            </Typography>
-            <Button color="inherit" component={Link} to="/customers">
-              Customers
-            </Button>
-            <Button color="inherit" component={Link} to="/trainings">
-              Trainings
-            </Button>
-          </Toolbar>
-        </AppBar>
-        <Routes>
-          <Route path="/" element={<Navigate to="/customers" replace />} />
-          <Route path="/customers" element={<CustomerList />} />
-          <Route path="/trainings" element={<TrainingList />} />
-        </Routes>
-      </Container>
-    </BrowserRouter>
+      <BrowserRouter>
+        <Box sx={{ display: "flex" }}>
+          <Sidebar />
+          <Box component="main" sx={{ flexGrow: 1, p: 4, minWidth: 0 }}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/customers" replace />} />
+              <Route path="/customers" element={<CustomerList />} />
+              <Route path="/trainings" element={<TrainingList />} />
+            </Routes>
+          </Box>
+        </Box>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 
