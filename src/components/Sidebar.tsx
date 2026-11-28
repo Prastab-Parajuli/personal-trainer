@@ -8,6 +8,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import PeopleIcon from "@mui/icons-material/People";
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 export const DRAWER_WIDTH = 240;
 
@@ -15,6 +16,7 @@ export const DRAWER_WIDTH = 240;
 const navItems = [
   { label: "Customers", path: "/customers", icon: <PeopleIcon /> },
   { label: "Trainings", path: "/trainings", icon: <FitnessCenterIcon /> },
+  { label: "Calendar", path: "/calendar", icon: <CalendarMonthIcon /> },
 ];
 
 // Permanent dark sidebar with the app logo and navigation links
