@@ -3,6 +3,8 @@
 Front end for a personal trainer company's customer and training database.
 Built with React, TypeScript and Vite.
 
+Deployed app: https://personal-trainer-lac-five.vercel.app
+
 ## Features
 
 ### Part 1
@@ -17,9 +19,15 @@ Built with React, TypeScript and Vite.
 - Add a training to a customer with a date and time picker
 - Delete a training with a yes/no confirmation
 
+### Part 3
+- Export all customers to a CSV file (without the button column)
+- Calendar page with month, week, day and agenda views
+- Deployed to Vercel
+
 ## Libraries
 
-React, TypeScript, Vite, React Router, MUI, MUI X DataGrid, MUI X Date Pickers, Day.js
+React, TypeScript, Vite, React Router, MUI, MUI X DataGrid, MUI X Date Pickers,
+React Big Calendar, Day.js
 
 ## Run locally
 
